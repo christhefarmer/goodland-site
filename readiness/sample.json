@@ -1,20 +1,20 @@
 {
   "domain": "goodland.consulting",
-  "generatedAt": "2026-11-29T14:56:39.677Z",
-  "overall": "Needs Attention",
+  "generatedAt": "2026-11-29T15:11:46.165Z",
+  "overall": "Fair",
   "counts": {
     "Critical": 0,
-    "High": 1,
+    "High": 0,
     "Medium": 3,
     "Low": 10,
-    "Good": 38
+    "Good": 39
   },
   "findings": [
     {
       "name": "A / AAAA record",
       "bucket": "Identity & Presence",
       "severity": "Good",
-      "found": "IPv4: 185.199.111.153, 185.199.108.153, 185.199.109.153, 185.199.110.153; IPv6: 2606:50c0:8003::153, 2606:50c0:8001::153, 2606:50c0:8000::153, 2606:50c0:8002::153.",
+      "found": "IPv4: 185.199.111.153, 185.199.109.153, 185.199.110.153, 185.199.108.153; IPv6: 2606:50c0:8000::153, 2606:50c0:8002::153, 2606:50c0:8001::153, 2606:50c0:8003::153.",
       "businessExplanation": "Your domain resolves to a server, so visitors can reach your website.",
       "remediation": "No action needed.",
       "sensitive": false,
@@ -56,10 +56,10 @@
     {
       "name": "DMARC record",
       "bucket": "Identity & Presence",
-      "severity": "High",
-      "found": "No DMARC record at _dmarc.goodland.consulting.",
-      "businessExplanation": "Without DMARC, criminals can send convincing fake invoices and payment requests from your exact domain, and you will never be told. Google, Yahoo and Microsoft now require DMARC for bulk senders.",
-      "remediation": "Publish a TXT record at _dmarc.goodland.consulting: \"v=DMARC1; p=none; rua=mailto:dmarc@goodland.consulting\", review the reports for 2–4 weeks, then move to p=quarantine.",
+      "severity": "Good",
+      "found": "v=DMARC1; p=quarantine; rua=mailto:chris@goodland.consulting",
+      "businessExplanation": "Receivers are told to quarantine or reject email that fakes your domain, and you receive reports about it.",
+      "remediation": "No action needed.",
       "sensitive": false,
       "standards": {
         "cccs": [
@@ -105,7 +105,7 @@
     {
       "name": "DNS hosting (NS)",
       "bucket": "Identity & Presence",
-      "found": "NS: ns-1015.awsdns-62.net, ns-448.awsdns-56.com, ns-1570.awsdns-04.co.uk, ns-1170.awsdns-18.org",
+      "found": "NS: ns-1015.awsdns-62.net, ns-1170.awsdns-18.org, ns-1570.awsdns-04.co.uk, ns-448.awsdns-56.com",
       "severity": "Good",
       "businessExplanation": "Your DNS is hosted with redundancy on a recognised provider.",
       "remediation": "No action needed.",
@@ -475,7 +475,7 @@
       "name": "Certificate Transparency history",
       "bucket": "Security Posture",
       "severity": "Good",
-      "found": "2 certificate(s) in the last 365 days from 1 issuer(s) (Amazon Trust Services); 2 distinct hostname(s); first 2026-07-10, latest 2026-10-12.",
+      "found": "3 certificate(s) in the last 365 days from 2 issuer(s) (Amazon Trust Services, Let's Encrypt); 3 distinct hostname(s); first 2026-07-10, latest 2026-11-29.",
       "businessExplanation": "The public certificate log for your domain looks consistent with a small, known set of services.",
       "remediation": "No action needed.",
       "sensitive": false,
@@ -859,7 +859,7 @@
       "vendor": "Amazon Route 53",
       "evidence": [
         "NS: ns-1015.awsdns-62.net",
-        "NS: ns-448.awsdns-56.com",
+        "NS: ns-1170.awsdns-18.org",
         "NS: ns-1570.awsdns-04.co.uk"
       ],
       "sources": [
@@ -899,8 +899,8 @@
         "service": "Email (Apple iCloud Mail)",
         "provider": "Apple",
         "evidence": [
-          "mx01.mail.icloud.com → 17.57.155.25 (AS714 Apple Inc.), US",
-          "mx02.mail.icloud.com → 17.42.251.62 (AS714 Apple Inc.), US"
+          "mx01.mail.icloud.com → 17.56.9.31 (AS714 Apple Inc.), US",
+          "mx02.mail.icloud.com → 17.57.156.30 (AS714 Apple Inc.), US"
         ],
         "hosted": "United States",
         "controlled": "United States (CLOUD Act)",
@@ -956,17 +956,14 @@
     {
       "question": "Do you use email authentication (SPF, DKIM and DMARC)?",
       "why": "Email impersonation is behind most business email compromise claims.",
-      "status": "Gap",
-      "gaps": [
-        "DMARC record (High)"
-      ]
+      "status": "Ready",
+      "gaps": []
     },
     {
       "question": "Do you guard against impersonation and payment-redirect fraud?",
       "why": "Fake invoices and changed bank details are among the most common and costly small-business claims.",
-      "status": "Gap",
+      "status": "Partly",
       "gaps": [
-        "DMARC record (High)",
         "Lookalike domains (Low)"
       ]
     },
@@ -1098,10 +1095,8 @@
     {
       "id": "BC.9",
       "title": "Establish basic perimeter defences",
-      "status": "Gap",
-      "gaps": [
-        "DMARC record (High)"
-      ],
+      "status": "Ready",
+      "gaps": [],
       "checks": [
         "SPF record",
         "DMARC record",
