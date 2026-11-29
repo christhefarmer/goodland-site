@@ -1,0 +1,1171 @@
+{
+  "domain": "cashrunway.ca",
+  "generatedAt": "2026-11-29T14:20:32.608Z",
+  "overall": "Needs Attention",
+  "counts": {
+    "Critical": 0,
+    "High": 2,
+    "Medium": 6,
+    "Low": 10,
+    "Good": 34
+  },
+  "findings": [
+    {
+      "name": "A / AAAA record",
+      "bucket": "Identity & Presence",
+      "severity": "Good",
+      "found": "IPv4: 185.199.111.153, 185.199.109.153, 185.199.108.153, 185.199.110.153; IPv6: 2606:50c0:8003::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8000::153.",
+      "businessExplanation": "Your domain resolves to a server, so visitors can reach your website.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": []
+      }
+    },
+    {
+      "name": "Mail servers (MX)",
+      "bucket": "Identity & Presence",
+      "severity": "Medium",
+      "found": "No MX records.",
+      "businessExplanation": "This domain cannot receive email. If you send email from it, replies and customer messages bounce, and some receivers treat that as a spam signal.",
+      "remediation": "If the domain sends email, set up a business mailbox provider (Microsoft 365 or Google Workspace) and add its MX records. If it never sends email, publish a null MX record (\"0 .\").",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": []
+      }
+    },
+    {
+      "name": "SPF record",
+      "bucket": "Identity & Presence",
+      "severity": "High",
+      "found": "No SPF record published.",
+      "businessExplanation": "Anyone can send email that claims to come from your domain, and Gmail and Microsoft increasingly reject or junk mail from domains without SPF. Invoices and quotes you send may never arrive.",
+      "remediation": "Publish one TXT record starting \"v=spf1\" listing your mail provider (for example \"v=spf1 include:spf.protection.outlook.com -all\").",
+      "sensitive": false,
+      "standards": {
+        "cccs": [
+          "BC.9.7"
+        ],
+        "nist": [
+          "PR.AA-03"
+        ]
+      }
+    },
+    {
+      "name": "DMARC record",
+      "bucket": "Identity & Presence",
+      "severity": "High",
+      "found": "No DMARC record at _dmarc.cashrunway.ca.",
+      "businessExplanation": "Without DMARC, criminals can send convincing fake invoices and payment requests from your exact domain, and you will never be told. Google, Yahoo and Microsoft now require DMARC for bulk senders.",
+      "remediation": "Publish a TXT record at _dmarc.cashrunway.ca: \"v=DMARC1; p=none; rua=mailto:dmarc@cashrunway.ca\", review the reports for 2–4 weeks, then move to p=quarantine.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [
+          "BC.9.7"
+        ],
+        "nist": [
+          "PR.AA-03"
+        ]
+      }
+    },
+    {
+      "name": "DKIM signing",
+      "bucket": "Identity & Presence",
+      "severity": "Medium",
+      "found": "No DKIM key at common selectors (google, selector1, selector2, sig1, default, k1, s1, mail, dkim).",
+      "businessExplanation": "We could not find an email signing key. Without DKIM, DMARC cannot fully protect your domain and more of your mail lands in spam. Some providers use custom selector names we cannot guess.",
+      "remediation": "Enable DKIM in your mail admin console (Microsoft 365: Defender > Email authentication; Google Workspace: Apps > Gmail > Authenticate email) and publish the key it gives you.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [
+          "BC.9.7"
+        ],
+        "nist": [
+          "PR.AA-03"
+        ]
+      }
+    },
+    {
+      "name": "CAA record",
+      "bucket": "Identity & Presence",
+      "severity": "Low",
+      "found": "No CAA record.",
+      "businessExplanation": "Any certificate authority in the world may issue an HTTPS certificate for your domain. A CAA record limits that to the ones you actually use, which makes certificate fraud harder.",
+      "remediation": "Add a CAA record naming your certificate authority, e.g. cashrunway.ca CAA 0 issue \"letsencrypt.org\".",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": [
+          "PR.PS-01"
+        ]
+      }
+    },
+    {
+      "name": "DNS hosting (NS)",
+      "bucket": "Identity & Presence",
+      "found": "NS: ns-1453.awsdns-53.org, ns-1983.awsdns-55.co.uk, ns-94.awsdns-11.com, ns-989.awsdns-59.net",
+      "severity": "Good",
+      "businessExplanation": "Your DNS is hosted with redundancy on a recognised provider.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": []
+      }
+    },
+    {
+      "name": "Reverse DNS (PTR)",
+      "bucket": "Identity & Presence",
+      "severity": "Good",
+      "found": "No mail server, so reverse DNS is not needed.",
+      "businessExplanation": "Reverse DNS only matters for servers that send email, and this domain has none.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": []
+      }
+    },
+    {
+      "name": "Subdomain hygiene (CNAME / wildcard)",
+      "bucket": "Identity & Presence",
+      "severity": "Good",
+      "found": "www.cashrunway.ca → christhefarmer.github.io. No wildcard DNS.",
+      "businessExplanation": "Subdomains only exist when you create them, and your www record points somewhere that resolves.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": [
+          "ID.AM-08"
+        ]
+      }
+    },
+    {
+      "name": "Email encryption in transit (MTA-STS)",
+      "bucket": "Identity & Presence",
+      "severity": "Good",
+      "found": "The domain does not receive email, so MTA-STS does not apply.",
+      "businessExplanation": "MTA-STS protects incoming email. This domain has no mail servers, so there is nothing to protect.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": [
+          "PR.DS-02"
+        ]
+      }
+    },
+    {
+      "name": "DNSSEC (signed DNS)",
+      "bucket": "Identity & Presence",
+      "severity": "Low",
+      "found": "Not signed: no DS record at the registry.",
+      "businessExplanation": "Your DNS answers are not signed. An attacker who can tamper with DNS on the network path could redirect your website or email without anyone noticing. Most small businesses have not turned this on yet, but many DNS hosts now make it one click.",
+      "remediation": "Turn on DNSSEC at your DNS host (Cloudflare, Route 53 and most registrars support it), then add the DS record it gives you at your registrar. Many do the second step for you.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": [
+          "PR.DS-02"
+        ]
+      }
+    },
+    {
+      "name": "Lookalike domains",
+      "bucket": "Identity & Presence",
+      "severity": "Low",
+      "found": "Similar domains that can receive email. Same name, other endings: cashrunway.io. 38 variations checked.",
+      "businessExplanation": "Domains very like yours are registered with email set up. These are often unrelated businesses with a similar name, or names you registered yourself. If neither, customers can mistake them for you, and it is worth knowing who they are.",
+      "remediation": "Check who owns these domains. If any are not legitimate, warn customers to check sender addresses, and consider registering the main endings for your name (.com and .ca) yourself.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": [
+          "ID.RA-03"
+        ]
+      }
+    },
+    {
+      "name": "Domain verification records",
+      "bucket": "Identity & Presence",
+      "severity": "Good",
+      "found": "No domain verification tokens published.",
+      "businessExplanation": "Your domain does not publish verification tokens, so it does not advertise which services you use.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": [
+          "ID.AM-04"
+        ]
+      }
+    },
+    {
+      "name": "HTTPS redirect",
+      "bucket": "Web Presence",
+      "severity": "Good",
+      "found": "301 http://cashrunway.ca/ → 200 https://cashrunway.ca/",
+      "businessExplanation": "Plain http:// visits are permanently redirected to the secure site.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [
+          "BC.11.1"
+        ],
+        "nist": [
+          "PR.DS-02"
+        ]
+      }
+    },
+    {
+      "name": "Server version disclosure",
+      "bucket": "Web Presence",
+      "severity": "Good",
+      "found": "Server: GitHub.com (no version)",
+      "businessExplanation": "Your server does not advertise its software version.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [
+          "BC.4.1",
+          "BC.11.1"
+        ],
+        "nist": [
+          "PR.PS-01"
+        ]
+      }
+    },
+    {
+      "name": "Clickjacking protection",
+      "bucket": "Web Presence",
+      "severity": "Medium",
+      "found": "No X-Frame-Options or CSP frame-ancestors.",
+      "businessExplanation": "Another website could load your pages inside an invisible frame and trick visitors into clicking buttons they cannot see, such as a login or payment button.",
+      "remediation": "Send \"X-Frame-Options: SAMEORIGIN\" or \"Content-Security-Policy: frame-ancestors 'self'\".",
+      "sensitive": false,
+      "standards": {
+        "cccs": [
+          "BC.11.1"
+        ],
+        "nist": [
+          "PR.PS-01"
+        ]
+      }
+    },
+    {
+      "name": "Content Security Policy",
+      "bucket": "Web Presence",
+      "severity": "Medium",
+      "found": "No Content-Security-Policy header.",
+      "businessExplanation": "If an attacker manages to inject a script into your site (for example through a plugin flaw), nothing stops the browser running it, so visitors' details could be skimmed.",
+      "remediation": "Add a Content-Security-Policy, starting with default-src 'self' plus your known third-party sources.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [
+          "BC.11.1"
+        ],
+        "nist": [
+          "PR.PS-01"
+        ]
+      }
+    },
+    {
+      "name": "MIME-sniffing protection",
+      "bucket": "Web Presence",
+      "severity": "Low",
+      "found": "Header missing.",
+      "businessExplanation": "Browsers may guess the type of files you serve, which can let an uploaded file be run as a script.",
+      "remediation": "Send \"X-Content-Type-Options: nosniff\" on every response.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [
+          "BC.11.1"
+        ],
+        "nist": [
+          "PR.PS-01"
+        ]
+      }
+    },
+    {
+      "name": "HSTS (HTTPS enforcement)",
+      "bucket": "Web Presence",
+      "severity": "Medium",
+      "found": "No Strict-Transport-Security header.",
+      "businessExplanation": "Browsers are not told to always use HTTPS for your site, so a visitor's first connection on a hostile network can be downgraded and intercepted.",
+      "remediation": "Send \"Strict-Transport-Security: max-age=31536000; includeSubDomains\" once all subdomains support HTTPS.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [
+          "BC.11.1"
+        ],
+        "nist": [
+          "PR.DS-02"
+        ]
+      }
+    },
+    {
+      "name": "Framework disclosure (X-Powered-By)",
+      "bucket": "Web Presence",
+      "severity": "Good",
+      "found": "No X-Powered-By header.",
+      "businessExplanation": "Your site does not advertise the framework it is built on.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [
+          "BC.4.1",
+          "BC.11.1"
+        ],
+        "nist": [
+          "PR.PS-01"
+        ]
+      }
+    },
+    {
+      "name": "Cross-origin access (CORS)",
+      "bucket": "Web Presence",
+      "severity": "Low",
+      "found": "Access-Control-Allow-Origin: *",
+      "businessExplanation": "Any website may read this content through a visitor's browser. That is harmless for public marketing pages, but risky if the same setting is applied to anything behind a login.",
+      "remediation": "Confirm the wildcard is limited to public content; use an explicit origin list for any API or account area.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [
+          "BC.11.1"
+        ],
+        "nist": [
+          "PR.PS-01"
+        ]
+      }
+    },
+    {
+      "name": "Cookie security flags",
+      "bucket": "Web Presence",
+      "severity": "Good",
+      "found": "No cookies set on the homepage.",
+      "businessExplanation": "Your homepage does not set cookies, so there is nothing to leak.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [
+          "BC.11.1"
+        ],
+        "nist": [
+          "PR.PS-01"
+        ]
+      }
+    },
+    {
+      "name": "Redirect destination",
+      "bucket": "Web Presence",
+      "severity": "Good",
+      "found": "Homepage stays on cashrunway.ca.",
+      "businessExplanation": "Your domain serves your own website rather than forwarding visitors elsewhere.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": []
+      }
+    },
+    {
+      "name": "Security contact (security.txt)",
+      "bucket": "Web Presence",
+      "severity": "Low",
+      "found": "No security.txt at /.well-known/security.txt.",
+      "businessExplanation": "If someone finds a security problem on your site, there is no published way to tell you. Well-meaning researchers give up or post it publicly. A security.txt file is a small, standard signal that you take reports seriously, and larger customers' vendor reviews increasingly look for it.",
+      "remediation": "Publish /.well-known/security.txt with a Contact: line (for example mailto:security@your domain) and an Expires: date; securitytxt.org generates one.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": [
+          "ID.RA-08"
+        ]
+      }
+    },
+    {
+      "name": "Referrer and permissions policy",
+      "bucket": "Web Presence",
+      "severity": "Low",
+      "found": "Referrer-Policy: not set (browser default); Permissions-Policy: not set.",
+      "businessExplanation": "Your site doesn't restrict which browser features, such as the camera, microphone or location, its pages and embedded third-party code may ask for. It's a small hardening step that limits what injected code could do.",
+      "remediation": "Send a Permissions-Policy that turns off features you don't use, e.g. \"Permissions-Policy: camera=(), microphone=(), geolocation=()\".",
+      "sensitive": false,
+      "standards": {
+        "cccs": [
+          "BC.11.1"
+        ],
+        "nist": [
+          "PR.PS-01"
+        ]
+      }
+    },
+    {
+      "name": "Certificate validity",
+      "bucket": "Security Posture",
+      "found": "Issuer Let's Encrypt; valid Nov 17 14:59:08 2026 GMT to Feb 15 14:59:07 2027 GMT; trusted chain.",
+      "severity": "Good",
+      "businessExplanation": "Your website's certificate is trusted by browsers and not close to expiry.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [
+          "BC.11.1"
+        ],
+        "nist": [
+          "PR.DS-02"
+        ]
+      }
+    },
+    {
+      "name": "Certificate names (SANs)",
+      "bucket": "Security Posture",
+      "severity": "Good",
+      "found": "SANs: cashrunway.ca, www.cashrunway.ca",
+      "businessExplanation": "Your certificate covers the addresses visitors use to reach your site.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [
+          "BC.11.1"
+        ],
+        "nist": [
+          "PR.DS-02"
+        ]
+      }
+    },
+    {
+      "name": "Legacy TLS 1.0 / 1.1",
+      "bucket": "Security Posture",
+      "severity": "Good",
+      "found": "TLS 1.0/1.1 not offered (handshake refused).",
+      "businessExplanation": "Your site refuses outdated encryption versions, so connections cannot be downgraded to weak protocols.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [
+          "BC.11.1"
+        ],
+        "nist": [
+          "PR.DS-02"
+        ]
+      }
+    },
+    {
+      "name": "Key strength",
+      "bucket": "Security Posture",
+      "severity": "Good",
+      "found": "RSA 2048-bit key.",
+      "businessExplanation": "Your certificate's key meets current strength requirements.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [
+          "BC.11.1"
+        ],
+        "nist": [
+          "PR.DS-02"
+        ]
+      }
+    },
+    {
+      "name": "Certificate Transparency history",
+      "bucket": "Security Posture",
+      "severity": "Good",
+      "found": "3 certificate(s) in the last 365 days from 2 issuer(s) (Amazon Trust Services, Let's Encrypt); 2 distinct hostname(s); first 2026-08-06, latest 2026-11-17.",
+      "businessExplanation": "The public certificate log for your domain looks consistent with a small, known set of services.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": [
+          "ID.AM-02"
+        ]
+      }
+    },
+    {
+      "name": "HTTP vs HTTPS content",
+      "bucket": "Security Posture",
+      "severity": "Good",
+      "found": "http:// redirects to HTTPS; no separate plain-text site.",
+      "businessExplanation": "There is no separate unencrypted version of your site that could show different or outdated content.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [
+          "BC.11.1"
+        ],
+        "nist": [
+          "PR.DS-02"
+        ]
+      }
+    },
+    {
+      "name": "Third-party script integrity",
+      "bucket": "Security Posture",
+      "severity": "Good",
+      "found": "No files from public library CDNs (0 other third-party file(s)).",
+      "businessExplanation": "Your homepage doesn't load code from public library CDNs or from known-compromised hosts.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [
+          "BC.11.1"
+        ],
+        "nist": [
+          "GV.SC-07"
+        ]
+      }
+    },
+    {
+      "name": "Server software",
+      "bucket": "Known Vulnerabilities",
+      "severity": "Good",
+      "found": "The Server and X-Powered-By headers don't reveal a PHP, Apache, OpenSSL or IIS version.",
+      "businessExplanation": "We found no known-vulnerable or end-of-life server software in what your website's headers reveal. Hidden versions can't be checked from outside; your host can confirm them.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [
+          "BC.2.1",
+          "BC.11.1"
+        ],
+        "nist": [
+          "ID.RA-01",
+          "PR.PS-02"
+        ]
+      }
+    },
+    {
+      "name": "Website platform and plugins",
+      "bucket": "Known Vulnerabilities",
+      "severity": "Good",
+      "found": "The homepage doesn't show a WordPress or Drupal site.",
+      "businessExplanation": "We found no known-vulnerable website platform, plugin or theme in what your homepage reveals. Plugins that load nothing on the homepage can't be seen from outside; your developer can confirm them.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [
+          "BC.2.1",
+          "BC.11.1"
+        ],
+        "nist": [
+          "ID.RA-01",
+          "PR.PS-02"
+        ]
+      }
+    },
+    {
+      "name": "JavaScript libraries",
+      "bucket": "Known Vulnerabilities",
+      "severity": "Good",
+      "found": "The homepage's script and stylesheet addresses don't reveal any library versions.",
+      "businessExplanation": "We found no known-vulnerable JavaScript libraries in what your homepage reveals. Libraries your site hosts under plain file names can't be seen from outside; your developer can confirm them.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [
+          "BC.2.1",
+          "BC.11.1"
+        ],
+        "nist": [
+          "ID.RA-01",
+          "PR.PS-02"
+        ]
+      }
+    },
+    {
+      "name": "Cookie consent",
+      "bucket": "Data & Compliance",
+      "severity": "Good",
+      "found": "No tracking scripts or consent banner detected on the homepage.",
+      "businessExplanation": "We did not see analytics or advertising trackers, so a consent banner is not obviously required.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": [
+          "GV.OC-03"
+        ]
+      }
+    },
+    {
+      "name": "Privacy policy",
+      "bucket": "Data & Compliance",
+      "severity": "Low",
+      "found": "Could not test: the homepage is rendered by JavaScript, so its footer links could not be read",
+      "businessExplanation": "We could not complete this check from the outside, so we cannot say whether this area is healthy. It is worth confirming by hand rather than assuming it is fine.",
+      "remediation": "Check that a privacy policy is linked from your site's footer.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": [
+          "GV.OC-03"
+        ]
+      }
+    },
+    {
+      "name": "Terms of service",
+      "bucket": "Data & Compliance",
+      "severity": "Low",
+      "found": "No terms or legal page linked from the homepage.",
+      "businessExplanation": "Without published terms, you have no stated limits on liability or acceptable use if a dispute arises over your site or online services.",
+      "remediation": "Publish terms of use (or terms of service if you sell online) and link them in the footer.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": []
+      }
+    },
+    {
+      "name": "DPA / data-request link",
+      "bucket": "Data & Compliance",
+      "severity": "Good",
+      "found": "No DPA or data-request link; the site does not appear to sell online or host accounts.",
+      "businessExplanation": "A data processing agreement is mainly expected from online stores and software services, which this site does not appear to be.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": [
+          "GV.OC-03"
+        ]
+      }
+    },
+    {
+      "name": "Domain registration (WHOIS / RDAP)",
+      "bucket": "Data & Compliance",
+      "severity": "Good",
+      "found": "Registrar: Gandi Services Inc., Gandi SAS. Registrant contact details are private or company-only.",
+      "businessExplanation": "Personal contact details are not exposed in the public domain registry.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": []
+      }
+    },
+    {
+      "name": "Domain transfer lock",
+      "bucket": "Data & Compliance",
+      "severity": "Good",
+      "found": "Locked against transfer (client transfer prohibited).",
+      "businessExplanation": "Your domain cannot be moved to another registrar unless someone first unlocks it in your registrar account.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": [
+          "PR.PS-01"
+        ]
+      }
+    },
+    {
+      "name": "Domain renewal date",
+      "bucket": "Data & Compliance",
+      "severity": "Good",
+      "found": "Expires 2027-08-06 (250 days). Registrar: Gandi Services Inc., Gandi SAS.",
+      "businessExplanation": "Your domain registration is not close to expiry.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": [
+          "ID.AM-08"
+        ]
+      }
+    },
+    {
+      "name": "Page language",
+      "bucket": "Accessibility",
+      "severity": "Good",
+      "found": "Language declared: en. (WCAG 2.0 Level A: 3.1.1)",
+      "businessExplanation": "Screen readers can tell which language to read your homepage in.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": []
+      }
+    },
+    {
+      "name": "Page title",
+      "bucket": "Accessibility",
+      "severity": "Good",
+      "found": "Page title: CashRunway — Does the money last?. (WCAG 2.0 Level A: 2.4.2)",
+      "businessExplanation": "Your homepage has a title, which is the first thing a screen reader announces.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": []
+      }
+    },
+    {
+      "name": "Image text alternatives",
+      "bucket": "Accessibility",
+      "severity": "Good",
+      "found": "0 images checked; 0 without an alt attribute. (WCAG 2.0 Level A: 1.1.1)",
+      "businessExplanation": "Your homepage's images have text alternatives. We can't judge from outside whether the text describes them well.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": []
+      }
+    },
+    {
+      "name": "Form field labels",
+      "bucket": "Accessibility",
+      "severity": "Medium",
+      "found": "No label on 1 of 4 form fields. (WCAG 2.0 Level A: 1.3.1, 3.3.2, 4.1.2)",
+      "businessExplanation": "People who use screen readers can't tell what these fields are asking for, so they may be unable to contact you or buy from you. Placeholder text doesn't count: it isn't reliably read aloud, and it disappears when typing starts.",
+      "remediation": "Ask your web developer to give each form field a label (a <label> element, or aria-label where a visible label won't fit).",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": []
+      }
+    },
+    {
+      "name": "Link and button names",
+      "bucket": "Accessibility",
+      "severity": "Good",
+      "found": "1 link and 19 buttons checked; all have names. (WCAG 2.0 Level A: 2.4.4, 4.1.2)",
+      "businessExplanation": "Screen readers can announce every link and button on your homepage.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": []
+      }
+    },
+    {
+      "name": "Headings and page regions",
+      "bucket": "Accessibility",
+      "severity": "Good",
+      "found": "Found 7 headings, a main region. (WCAG 2.0 Level A: 1.3.1, 2.4.1)",
+      "businessExplanation": "Screen reader and keyboard users have a way to jump past the menus to your content.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": []
+      }
+    },
+    {
+      "name": "Video, audio and embedded frames",
+      "bucket": "Accessibility",
+      "severity": "Good",
+      "found": "0 videos and 0 embedded frames checked. (WCAG 2.0 Level A: 1.2.2, 1.4.2, 4.1.2)",
+      "businessExplanation": "We found no self-starting sound, uncaptioned video players or untitled frames. Captions on embedded players such as YouTube can't be checked from outside.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": []
+      }
+    },
+    {
+      "name": "Zoom allowed",
+      "bucket": "Accessibility",
+      "severity": "Good",
+      "found": "The page's viewport setting allows zoom. (WCAG 2.0 Level AA: 1.4.4)",
+      "businessExplanation": "People with low vision can pinch to enlarge your site on a phone.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": []
+      }
+    },
+    {
+      "name": "Autofill on personal details",
+      "bucket": "Accessibility",
+      "severity": "Good",
+      "found": "No fields asking for personal details on the homepage. (WCAG 2.1 Level AA: 1.3.5)",
+      "businessExplanation": "Browsers can fill in the personal details your homepage forms ask for.",
+      "remediation": "No action needed.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": []
+      }
+    },
+    {
+      "name": "Accessibility page",
+      "bucket": "Accessibility",
+      "severity": "Low",
+      "found": "No accessibility page linked from the homepage. (publishing duty, not a WCAG criterion)",
+      "businessExplanation": "Where the rules apply, Ontario expects your accessibility plan on your website (50 or more employees), and federal rules expect your plan and feedback process on your main digital platform. A clear link also tells customers how to ask for an accessible format.",
+      "remediation": "Publish a page covering your accessibility plan or policy and how to give feedback or ask for an accessible format, and link it in the footer.",
+      "sensitive": false,
+      "standards": {
+        "cccs": [],
+        "nist": []
+      }
+    }
+  ],
+  "inventory": [
+    {
+      "category": "Website & hosting",
+      "vendor": "GitHub Pages",
+      "evidence": [
+        "CNAME: www.cashrunway.ca → christhefarmer.github.io"
+      ],
+      "sources": [
+        "CNAME"
+      ]
+    },
+    {
+      "category": "DNS & domain",
+      "vendor": "Amazon Route 53",
+      "evidence": [
+        "NS: ns-1453.awsdns-53.org",
+        "NS: ns-1983.awsdns-55.co.uk",
+        "NS: ns-94.awsdns-11.com"
+      ],
+      "sources": [
+        "NS"
+      ]
+    },
+    {
+      "category": "Certificates",
+      "vendor": "Let's Encrypt",
+      "evidence": [
+        "TLS certificate issued by Let's Encrypt"
+      ],
+      "sources": [
+        "TLS"
+      ]
+    }
+  ],
+  "sovereignty": {
+    "headline": "No core service could be located (CDNs and anycast networks have no single location). 0 of 3 services are run by Canadian companies; 3 by US companies subject to the US CLOUD Act.",
+    "attribution": "IP geolocation by DB-IP (db-ip.com), CC BY 4.0",
+    "items": [
+      {
+        "role": "Website",
+        "service": "Website",
+        "provider": "Fastly",
+        "evidence": [
+          "cashrunway.ca → 185.199.111.153 (AS54113 Fastly, Inc.), US"
+        ],
+        "hosted": "Hidden behind a CDN",
+        "controlled": "United States (CLOUD Act)",
+        "inCanada": false,
+        "canadian": false,
+        "us": true
+      },
+      {
+        "role": "DNS",
+        "service": "DNS",
+        "provider": "Amazon",
+        "evidence": [
+          "ns-1453.awsdns-53.org → 205.251.197.173 (AS16509 Amazon.com, Inc.), US",
+          "ns-1983.awsdns-55.co.uk → 205.251.199.191 (AS16509 Amazon.com, Inc.), US",
+          "ns-94.awsdns-11.com → 205.251.192.94 (AS16509 Amazon.com, Inc.), US",
+          "ns-989.awsdns-59.net → 205.251.195.221 (AS16509 Amazon.com, Inc.), US"
+        ],
+        "hosted": "Global network (anycast)",
+        "controlled": "United States (CLOUD Act)",
+        "inCanada": false,
+        "canadian": false,
+        "us": true
+      },
+      {
+        "role": "Service",
+        "service": "GitHub Pages",
+        "provider": "GitHub Pages",
+        "evidence": [
+          "CNAME: www.cashrunway.ca → christhefarmer.github.io"
+        ],
+        "hosted": "Not visible",
+        "controlled": "United States (CLOUD Act)",
+        "inCanada": false,
+        "canadian": false,
+        "us": true
+      }
+    ]
+  },
+  "insurance": [
+    {
+      "question": "Do you use email authentication (SPF, DKIM and DMARC)?",
+      "why": "Email impersonation is behind most business email compromise claims.",
+      "status": "Gap",
+      "gaps": [
+        "SPF record (High)",
+        "DMARC record (High)",
+        "DKIM signing (Medium)"
+      ]
+    },
+    {
+      "question": "Do you guard against impersonation and payment-redirect fraud?",
+      "why": "Fake invoices and changed bank details are among the most common and costly small-business claims.",
+      "status": "Gap",
+      "gaps": [
+        "DMARC record (High)",
+        "Lookalike domains (Low)"
+      ]
+    },
+    {
+      "question": "Is data encrypted in transit, for the website and email?",
+      "why": "Unencrypted data in transit is an easy breach to prove and a hard one to defend.",
+      "status": "Gap",
+      "gaps": [
+        "HSTS (HTTPS enforcement) (Medium)"
+      ]
+    },
+    {
+      "question": "Is internet-facing software kept patched and supported?",
+      "why": "Unpatched, internet-facing software is a leading cause of ransomware and data-breach claims.",
+      "status": "Ready",
+      "gaps": []
+    },
+    {
+      "question": "Is remote access (VPN, remote desktop, webmail) patched and behind two-factor login?",
+      "why": "Exposed VPNs and remote-desktop gateways are one of the most common ways ransomware gets in.",
+      "status": "Not checked",
+      "gaps": []
+    },
+    {
+      "question": "Are your domain and DNS protected against hijacking or lapse?",
+      "why": "Losing the domain takes the website and every company email address with it.",
+      "status": "Partly",
+      "gaps": [
+        "DNSSEC (signed DNS) (Low)"
+      ]
+    },
+    {
+      "question": "Do you have a privacy policy and meet Canadian privacy law?",
+      "why": "Privacy liability coverage assumes you meet PIPEDA and, in Quebec, Law 25.",
+      "status": "Partly",
+      "gaps": []
+    },
+    {
+      "question": "Can people report a security problem to you?",
+      "why": "A published security contact shows a working process for handling incidents.",
+      "status": "Partly",
+      "gaps": [
+        "Security contact (security.txt) (Low)"
+      ]
+    }
+  ],
+  "standards": [
+    {
+      "id": "BC.1",
+      "title": "Develop an incident response plan",
+      "status": "Not visible",
+      "gaps": [],
+      "checks": [],
+      "untested": 0,
+      "note": "A written plan naming who handles an incident and who to call."
+    },
+    {
+      "id": "BC.2",
+      "title": "Automatically patch operating systems and applications",
+      "status": "Ready",
+      "gaps": [],
+      "checks": [
+        "Server software",
+        "Website platform and plugins",
+        "JavaScript libraries"
+      ],
+      "untested": 0,
+      "note": "Automatic updates on every computer, phone and server, not only the website."
+    },
+    {
+      "id": "BC.3",
+      "title": "Enable security software",
+      "status": "Not visible",
+      "gaps": [],
+      "checks": [],
+      "untested": 0,
+      "note": "Anti-malware or EDR on every computer, with updates on."
+    },
+    {
+      "id": "BC.4",
+      "title": "Securely configure devices",
+      "status": "Ready",
+      "gaps": [],
+      "checks": [
+        "Server version disclosure",
+        "Framework disclosure (X-Powered-By)"
+      ],
+      "untested": 0,
+      "note": "Default passwords changed and unused features turned off on every device."
+    },
+    {
+      "id": "BC.5",
+      "title": "Use strong user authentication",
+      "status": "Not visible",
+      "gaps": [],
+      "checks": [],
+      "untested": 0,
+      "note": "Two-factor login wherever it is offered, starting with email and admin accounts."
+    },
+    {
+      "id": "BC.6",
+      "title": "Provide employee awareness training",
+      "status": "Not visible",
+      "gaps": [],
+      "checks": [],
+      "untested": 0,
+      "note": "Regular phishing and security awareness training for staff."
+    },
+    {
+      "id": "BC.7",
+      "title": "Backup and encrypt data",
+      "status": "Not visible",
+      "gaps": [],
+      "checks": [],
+      "untested": 0,
+      "note": "Encrypted backups, kept offline or offsite, with restores tested."
+    },
+    {
+      "id": "BC.8",
+      "title": "Secure mobility",
+      "status": "Not visible",
+      "gaps": [],
+      "checks": [],
+      "untested": 0,
+      "note": "Phones and laptops managed, encrypted and able to be wiped."
+    },
+    {
+      "id": "BC.9",
+      "title": "Establish basic perimeter defences",
+      "status": "Gap",
+      "gaps": [
+        "SPF record (High)",
+        "DMARC record (High)",
+        "DKIM signing (Medium)"
+      ],
+      "checks": [
+        "SPF record",
+        "DMARC record",
+        "DKIM signing"
+      ],
+      "untested": 0,
+      "note": "Firewalls, DNS filtering, secure Wi-Fi, and two-factor VPN for all remote access."
+    },
+    {
+      "id": "BC.10",
+      "title": "Secure cloud and outsourced IT services",
+      "status": "Not visible",
+      "gaps": [],
+      "checks": [],
+      "untested": 0,
+      "note": "Where your providers host your data and who controls them is shown in Data sovereignty (relates to BC.10.3). The rest needs your contracts and provider reports."
+    },
+    {
+      "id": "BC.11",
+      "title": "Secure websites",
+      "status": "Gap",
+      "gaps": [
+        "Clickjacking protection (Medium)",
+        "Content Security Policy (Medium)",
+        "MIME-sniffing protection (Low)",
+        "HSTS (HTTPS enforcement) (Medium)",
+        "Cross-origin access (CORS) (Low)",
+        "Referrer and permissions policy (Low)"
+      ],
+      "checks": [
+        "HTTPS redirect",
+        "Server version disclosure",
+        "Clickjacking protection",
+        "Content Security Policy",
+        "MIME-sniffing protection",
+        "HSTS (HTTPS enforcement)",
+        "Framework disclosure (X-Powered-By)",
+        "Cross-origin access (CORS)",
+        "Cookie security flags",
+        "Referrer and permissions policy",
+        "Certificate validity",
+        "Certificate names (SANs)",
+        "Legacy TLS 1.0 / 1.1",
+        "Key strength",
+        "HTTP vs HTTPS content",
+        "Third-party script integrity",
+        "Server software",
+        "Website platform and plugins",
+        "JavaScript libraries"
+      ],
+      "untested": 0,
+      "note": "The parts of the OWASP ASVS Level 1 that need access to the site itself, such as login and input handling."
+    },
+    {
+      "id": "BC.12",
+      "title": "Implement access control and authorization",
+      "status": "Not visible",
+      "gaps": [],
+      "checks": [],
+      "untested": 0,
+      "note": "Least privilege, separate admin accounts, and accounts removed when people leave."
+    },
+    {
+      "id": "BC.13",
+      "title": "Secure portable media",
+      "status": "Not visible",
+      "gaps": [],
+      "checks": [],
+      "untested": 0,
+      "note": "USB drives and removable media encrypted or blocked."
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "ON",
+      "name": "Ontario",
+      "law": "AODA, O. Reg. 191/11, s. 14",
+      "standard": "WCAG 2.0 Level AA, except live captions (1.2.4) and pre-recorded audio description (1.2.5)",
+      "wcag": "2.0",
+      "appliesTo": "Businesses and non-profits with 50 or more employees in Ontario, and designated public sector organizations, for content published after January 1, 2012.",
+      "timing": "In force since January 1, 2021. Businesses and non-profits with 20 or more employees must file a compliance report by December 31, 2026. Fines under the Act run up to $100,000 a day for a corporation.",
+      "status": "Issues found",
+      "issues": [
+        "Form field labels (Medium)"
+      ],
+      "tested": 8,
+      "untested": 0,
+      "summary": "To fix: Form field labels (Medium). 7 of 8 automated checks passed."
+    },
+    {
+      "id": "MB",
+      "name": "Manitoba",
+      "law": "Accessibility for Manitobans Act, M.R. 47/2022, s. 7",
+      "standard": "WCAG 2.1 Level AA",
+      "wcag": "2.1",
+      "appliesTo": "Any business or non-profit with one or more employees in Manitoba, for content published since the rule began and content needed to access its goods and services.",
+      "timing": "In force for businesses and non-profits since May 1, 2025.",
+      "status": "Issues found",
+      "issues": [
+        "Form field labels (Medium)"
+      ],
+      "tested": 9,
+      "untested": 0,
+      "summary": "To fix: Form field labels (Medium). 8 of 9 automated checks passed."
+    },
+    {
+      "id": "CA",
+      "name": "Federal",
+      "law": "Accessible Canada Act, Accessible Canada Regulations as amended by SOR/2025-255",
+      "standard": "CAN/ASC-EN 301 549, which draws on WCAG 2.1 Level AA for web pages",
+      "wcag": "2.1",
+      "appliesTo": "Federally regulated businesses, such as banks, telecoms and interprovincial transport, with 100 or more employees, for new and updated web pages. Those with 99 or fewer are exempt from these digital rules.",
+      "timing": "Starts December 5, 2028 (December 5, 2027 for the federal public sector). Staff training is due December 5, 2027. Accessibility plans are already required from federally regulated businesses with 10 or more employees; the next are due June 1, 2027 for those with 10 to 99.",
+      "status": "Issues found",
+      "issues": [
+        "Form field labels (Medium)"
+      ],
+      "tested": 9,
+      "untested": 0,
+      "summary": "To fix: Form field labels (Medium). 8 of 9 automated checks passed."
+    }
+  ],
+  "withheld": 3,
+  "cached": false,
+  "reportId": "sample"
+}

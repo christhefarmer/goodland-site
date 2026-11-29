@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Business Readiness Check · Goodland Consulting</title>
+  <meta name="description" content="A free, passive check of your domain's email security, website configuration and privacy signals, from Goodland Consulting.">
+  <meta name="turnstile-site-key" content="">
+  <meta name="mode" content="demo">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="https://goodland.consulting">goodland<span>.consulting</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="kicker">Business Readiness Check</p>
+      <h1>What does your domain tell the world about you?</h1>
+      <p class="lede">In about 30 seconds we check your email security, website configuration, encryption, known vulnerabilities and privacy signals from the outside, the way customers and attackers see you, and explain the results in plain language.</p>
+
+      <form id="check-form" class="check" novalidate>
+        <label for="domain">Your company domain</label>
+        <div class="row">
+          <input id="domain" name="domain" type="text" inputmode="url" autocomplete="url" autocapitalize="off"
+                 spellcheck="false" placeholder="example.com" required maxlength="253">
+          <button id="check-btn" type="submit">Check my domain</button>
+        </div>
+        <div id="turnstile" class="turnstile"></div>
+        <p id="check-error" class="error" role="alert" hidden></p>
+      </form>
+      <p id="demo-note" class="demo-note" hidden>This is a sample: the real results page showing a check of <strong id="demo-domain"></strong>, run on <span id="demo-date"></span>. The checks need a server, so the live version runs on request. <a href="mailto:chris@goodland.consulting?subject=Business%20Readiness%20Check">Ask for a check of your domain</a>.</p>
+
+      <p class="legal">This tool performs passive DNS lookups and standard HTTP(S) requests to publicly resolvable endpoints. We do not scan, exploit, or interact with your systems beyond what a normal browser would.</p>
+    </section>
+
+    <section id="progress" class="progress" hidden aria-live="polite">
+      <p class="progress-title">Checking <strong id="progress-domain"></strong></p>
+      <ol id="progress-steps">
+        <li>Email &amp; domain trust (SPF, DKIM, DMARC, DNS)</li>
+        <li>Website configuration and security headers</li>
+        <li>Encryption, certificates and certificate history</li>
+        <li>Privacy and compliance signals</li>
+      </ol>
+    </section>
+
+    <section id="results" class="results" hidden aria-live="polite">
+      <div class="summary">
+        <div>
+          <p class="kicker">Overall rating</p>
+          <p id="overall" class="overall"></p>
+          <p id="overall-note" class="muted small" hidden></p>
+          <p id="cached-note" class="muted small" hidden>Showing today's earlier result for this domain.</p>
+        </div>
+        <ul id="counts" class="counts"></ul>
+      </div>
+      <div id="buckets"></div>
+      <section id="footprint" class="bucket footprint" hidden></section>
+      <section id="sovereignty" class="bucket sovereignty" hidden></section>
+      <section id="insurance" class="bucket insurance" hidden></section>
+      <section id="standards" class="bucket standards" hidden></section>
+      <section id="accessibility" class="bucket standards" hidden></section>
+
+      <aside id="gate" class="gate">
+        <h2 id="gate-title">Get the full report</h2>
+        <p id="gate-text"></p>
+        <form id="gate-form" novalidate>
+          <label for="email">Work email at <span id="gate-domain"></span></label>
+          <div class="row">
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254">
+            <button id="gate-btn" type="submit">Email me the PDF</button>
+          </div>
+          <label class="consent">
+            <input id="consent" type="checkbox">
+            <span>Send me this report and occasional Goodland updates. Unsubscribe anytime.</span>
+          </label>
+          <p id="gate-error" class="error" role="alert" hidden></p>
+        </form>
+        <p id="gate-sent" class="sent" hidden></p>
+      </aside>
+
+      <aside id="pdf-panel" class="gate" hidden>
+        <h2>Full report</h2>
+        <p id="pdf-text">Every finding is shown above, sensitive ones included. The PDF is the same report a prospect would receive.</p>
+        <p><a id="pdf-link" class="button" href="#" download>Download PDF</a> <a id="pdf-link-chris" class="button" href="#" download>Chris Version</a></p>
+      </aside>
+
+      <aside class="disclaimer" aria-labelledby="disclaimer-title">
+        <h2 id="disclaimer-title">About this report</h2>
+        <p>This report is not legal advice, and it is not a legal, regulatory or compliance judgement. It shows only the footprint of your data and systems that can be seen in publicly available information (public DNS records, your public website and public registries) at the time of the review. It does not review your contracts, your internal systems, or how your providers actually store and protect your data. For decisions with legal consequences, such as privacy-law or accessibility obligations or data-residency requirements, consult a qualified lawyer.</p>
+      </aside>
+
+      <p class="again"><button id="again" type="button" class="link">Check another domain</button></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Want a hand fixing what we found? <a href="mailto:chris@goodland.consulting?subject=Business%20Readiness%20Check">Book a call with Chris</a>.</p>
+    <p class="muted small">© Goodland Consulting · <a href="https://goodland.consulting">goodland.consulting</a></p>
+  </footer>
+</body>
+</html>
