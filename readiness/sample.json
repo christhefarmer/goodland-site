@@ -1,20 +1,20 @@
 {
-  "domain": "cashrunway.ca",
-  "generatedAt": "2026-11-29T14:20:32.608Z",
+  "domain": "goodland.consulting",
+  "generatedAt": "2026-11-29T14:56:39.677Z",
   "overall": "Needs Attention",
   "counts": {
     "Critical": 0,
-    "High": 2,
-    "Medium": 6,
+    "High": 1,
+    "Medium": 3,
     "Low": 10,
-    "Good": 34
+    "Good": 38
   },
   "findings": [
     {
       "name": "A / AAAA record",
       "bucket": "Identity & Presence",
       "severity": "Good",
-      "found": "IPv4: 185.199.111.153, 185.199.109.153, 185.199.108.153, 185.199.110.153; IPv6: 2606:50c0:8003::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8000::153.",
+      "found": "IPv4: 185.199.111.153, 185.199.108.153, 185.199.109.153, 185.199.110.153; IPv6: 2606:50c0:8003::153, 2606:50c0:8001::153, 2606:50c0:8000::153, 2606:50c0:8002::153.",
       "businessExplanation": "Your domain resolves to a server, so visitors can reach your website.",
       "remediation": "No action needed.",
       "sensitive": false,
@@ -26,10 +26,10 @@
     {
       "name": "Mail servers (MX)",
       "bucket": "Identity & Presence",
-      "severity": "Medium",
-      "found": "No MX records.",
-      "businessExplanation": "This domain cannot receive email. If you send email from it, replies and customer messages bounce, and some receivers treat that as a spam signal.",
-      "remediation": "If the domain sends email, set up a business mailbox provider (Microsoft 365 or Google Workspace) and add its MX records. If it never sends email, publish a null MX record (\"0 .\").",
+      "severity": "Good",
+      "found": "MX: mx01.mail.icloud.com, mx02.mail.icloud.com",
+      "businessExplanation": "Your email runs on an established business mail provider.",
+      "remediation": "No action needed.",
       "sensitive": false,
       "standards": {
         "cccs": [],
@@ -39,10 +39,10 @@
     {
       "name": "SPF record",
       "bucket": "Identity & Presence",
-      "severity": "High",
-      "found": "No SPF record published.",
-      "businessExplanation": "Anyone can send email that claims to come from your domain, and Gmail and Microsoft increasingly reject or junk mail from domains without SPF. Invoices and quotes you send may never arrive.",
-      "remediation": "Publish one TXT record starting \"v=spf1\" listing your mail provider (for example \"v=spf1 include:spf.protection.outlook.com -all\").",
+      "severity": "Good",
+      "found": "v=spf1 include:icloud.com include:amazonses.com ~all",
+      "businessExplanation": "Your domain publishes a valid list of servers allowed to send its email, which helps your messages reach inboxes.",
+      "remediation": "No action needed.",
       "sensitive": false,
       "standards": {
         "cccs": [
@@ -57,9 +57,9 @@
       "name": "DMARC record",
       "bucket": "Identity & Presence",
       "severity": "High",
-      "found": "No DMARC record at _dmarc.cashrunway.ca.",
+      "found": "No DMARC record at _dmarc.goodland.consulting.",
       "businessExplanation": "Without DMARC, criminals can send convincing fake invoices and payment requests from your exact domain, and you will never be told. Google, Yahoo and Microsoft now require DMARC for bulk senders.",
-      "remediation": "Publish a TXT record at _dmarc.cashrunway.ca: \"v=DMARC1; p=none; rua=mailto:dmarc@cashrunway.ca\", review the reports for 2–4 weeks, then move to p=quarantine.",
+      "remediation": "Publish a TXT record at _dmarc.goodland.consulting: \"v=DMARC1; p=none; rua=mailto:dmarc@goodland.consulting\", review the reports for 2–4 weeks, then move to p=quarantine.",
       "sensitive": false,
       "standards": {
         "cccs": [
@@ -73,10 +73,10 @@
     {
       "name": "DKIM signing",
       "bucket": "Identity & Presence",
-      "severity": "Medium",
-      "found": "No DKIM key at common selectors (google, selector1, selector2, sig1, default, k1, s1, mail, dkim).",
-      "businessExplanation": "We could not find an email signing key. Without DKIM, DMARC cannot fully protect your domain and more of your mail lands in spam. Some providers use custom selector names we cannot guess.",
-      "remediation": "Enable DKIM in your mail admin console (Microsoft 365: Defender > Email authentication; Google Workspace: Apps > Gmail > Authenticate email) and publish the key it gives you.",
+      "severity": "Good",
+      "found": "DKIM key found at selector(s): sig1.",
+      "businessExplanation": "Your outgoing email carries a cryptographic signature, which proves it really came from you and was not altered.",
+      "remediation": "No action needed.",
       "sensitive": false,
       "standards": {
         "cccs": [
@@ -93,7 +93,7 @@
       "severity": "Low",
       "found": "No CAA record.",
       "businessExplanation": "Any certificate authority in the world may issue an HTTPS certificate for your domain. A CAA record limits that to the ones you actually use, which makes certificate fraud harder.",
-      "remediation": "Add a CAA record naming your certificate authority, e.g. cashrunway.ca CAA 0 issue \"letsencrypt.org\".",
+      "remediation": "Add a CAA record naming your certificate authority, e.g. goodland.consulting CAA 0 issue \"letsencrypt.org\".",
       "sensitive": false,
       "standards": {
         "cccs": [],
@@ -105,7 +105,7 @@
     {
       "name": "DNS hosting (NS)",
       "bucket": "Identity & Presence",
-      "found": "NS: ns-1453.awsdns-53.org, ns-1983.awsdns-55.co.uk, ns-94.awsdns-11.com, ns-989.awsdns-59.net",
+      "found": "NS: ns-1015.awsdns-62.net, ns-448.awsdns-56.com, ns-1570.awsdns-04.co.uk, ns-1170.awsdns-18.org",
       "severity": "Good",
       "businessExplanation": "Your DNS is hosted with redundancy on a recognised provider.",
       "remediation": "No action needed.",
@@ -119,8 +119,8 @@
       "name": "Reverse DNS (PTR)",
       "bucket": "Identity & Presence",
       "severity": "Good",
-      "found": "No mail server, so reverse DNS is not needed.",
-      "businessExplanation": "Reverse DNS only matters for servers that send email, and this domain has none.",
+      "found": "Mail is handled by mx01.mail.icloud.com; the provider manages reverse DNS.",
+      "businessExplanation": "Your email provider maintains reverse DNS for its servers, which receivers expect.",
       "remediation": "No action needed.",
       "sensitive": false,
       "standards": {
@@ -132,7 +132,7 @@
       "name": "Subdomain hygiene (CNAME / wildcard)",
       "bucket": "Identity & Presence",
       "severity": "Good",
-      "found": "www.cashrunway.ca → christhefarmer.github.io. No wildcard DNS.",
+      "found": "www.goodland.consulting → christhefarmer.github.io. No wildcard DNS.",
       "businessExplanation": "Subdomains only exist when you create them, and your www record points somewhere that resolves.",
       "remediation": "No action needed.",
       "sensitive": false,
@@ -146,10 +146,10 @@
     {
       "name": "Email encryption in transit (MTA-STS)",
       "bucket": "Identity & Presence",
-      "severity": "Good",
-      "found": "The domain does not receive email, so MTA-STS does not apply.",
-      "businessExplanation": "MTA-STS protects incoming email. This domain has no mail servers, so there is nothing to protect.",
-      "remediation": "No action needed.",
+      "severity": "Low",
+      "found": "No MTA-STS policy; no TLS reporting (TLS-RPT).",
+      "businessExplanation": "Email sent to you between mail servers is usually encrypted, but nothing requires it. An attacker on the network path can quietly turn encryption off and read messages in transit, such as invoices or password resets.",
+      "remediation": "Publish an MTA-STS policy (a TXT record at _mta-sts plus a small policy file at mta-sts.<your domain>), start in \"testing\" mode with TLS-RPT reports on, then switch to \"enforce\". Your email provider's documentation has the exact values.",
       "sensitive": false,
       "standards": {
         "cccs": [],
@@ -177,7 +177,7 @@
       "name": "Lookalike domains",
       "bucket": "Identity & Presence",
       "severity": "Low",
-      "found": "Similar domains that can receive email. Same name, other endings: cashrunway.io. 38 variations checked.",
+      "found": "Similar domains that can receive email. Same name, other endings: goodland.ca, goodland.org, goodland.co, goodland.io. 37 variations checked; 4 more registered without email.",
       "businessExplanation": "Domains very like yours are registered with email set up. These are often unrelated businesses with a similar name, or names you registered yourself. If neither, customers can mistake them for you, and it is worth knowing who they are.",
       "remediation": "Check who owns these domains. If any are not legitimate, warn customers to check sender addresses, and consider registering the main endings for your name (.com and .ca) yourself.",
       "sensitive": false,
@@ -207,7 +207,7 @@
       "name": "HTTPS redirect",
       "bucket": "Web Presence",
       "severity": "Good",
-      "found": "301 http://cashrunway.ca/ → 200 https://cashrunway.ca/",
+      "found": "301 http://goodland.consulting/ → 200 https://goodland.consulting/",
       "businessExplanation": "Plain http:// visits are permanently redirected to the secure site.",
       "remediation": "No action needed.",
       "sensitive": false,
@@ -362,7 +362,7 @@
       "name": "Redirect destination",
       "bucket": "Web Presence",
       "severity": "Good",
-      "found": "Homepage stays on cashrunway.ca.",
+      "found": "Homepage stays on goodland.consulting.",
       "businessExplanation": "Your domain serves your own website rather than forwarding visitors elsewhere.",
       "remediation": "No action needed.",
       "sensitive": false,
@@ -390,7 +390,7 @@
       "name": "Referrer and permissions policy",
       "bucket": "Web Presence",
       "severity": "Low",
-      "found": "Referrer-Policy: not set (browser default); Permissions-Policy: not set.",
+      "found": "Referrer-Policy: strict-origin-when-cross-origin; Permissions-Policy: not set.",
       "businessExplanation": "Your site doesn't restrict which browser features, such as the camera, microphone or location, its pages and embedded third-party code may ask for. It's a small hardening step that limits what injected code could do.",
       "remediation": "Send a Permissions-Policy that turns off features you don't use, e.g. \"Permissions-Policy: camera=(), microphone=(), geolocation=()\".",
       "sensitive": false,
@@ -406,7 +406,7 @@
     {
       "name": "Certificate validity",
       "bucket": "Security Posture",
-      "found": "Issuer Let's Encrypt; valid Nov 17 14:59:08 2026 GMT to Feb 15 14:59:07 2027 GMT; trusted chain.",
+      "found": "Issuer Let's Encrypt; valid Nov 29 13:56:50 2026 GMT to Feb 27 13:56:49 2027 GMT; trusted chain.",
       "severity": "Good",
       "businessExplanation": "Your website's certificate is trusted by browsers and not close to expiry.",
       "remediation": "No action needed.",
@@ -424,7 +424,7 @@
       "name": "Certificate names (SANs)",
       "bucket": "Security Posture",
       "severity": "Good",
-      "found": "SANs: cashrunway.ca, www.cashrunway.ca",
+      "found": "SANs: goodland.consulting, www.goodland.consulting",
       "businessExplanation": "Your certificate covers the addresses visitors use to reach your site.",
       "remediation": "No action needed.",
       "sensitive": false,
@@ -475,7 +475,7 @@
       "name": "Certificate Transparency history",
       "bucket": "Security Posture",
       "severity": "Good",
-      "found": "3 certificate(s) in the last 365 days from 2 issuer(s) (Amazon Trust Services, Let's Encrypt); 2 distinct hostname(s); first 2026-08-06, latest 2026-11-17.",
+      "found": "2 certificate(s) in the last 365 days from 1 issuer(s) (Amazon Trust Services); 2 distinct hostname(s); first 2026-07-10, latest 2026-10-12.",
       "businessExplanation": "The public certificate log for your domain looks consistent with a small, known set of services.",
       "remediation": "No action needed.",
       "sensitive": false,
@@ -595,10 +595,10 @@
     {
       "name": "Privacy policy",
       "bucket": "Data & Compliance",
-      "severity": "Low",
-      "found": "Could not test: the homepage is rendered by JavaScript, so its footer links could not be read",
-      "businessExplanation": "We could not complete this check from the outside, so we cannot say whether this area is healthy. It is worth confirming by hand rather than assuming it is fine.",
-      "remediation": "Check that a privacy policy is linked from your site's footer.",
+      "severity": "Good",
+      "found": "Privacy policy: https://goodland.consulting/privacy/ (privacy contact named).",
+      "businessExplanation": "Your site publishes a privacy policy, which customers and regulators look for first.",
+      "remediation": "No action needed.",
       "sensitive": false,
       "standards": {
         "cccs": [],
@@ -610,10 +610,10 @@
     {
       "name": "Terms of service",
       "bucket": "Data & Compliance",
-      "severity": "Low",
-      "found": "No terms or legal page linked from the homepage.",
-      "businessExplanation": "Without published terms, you have no stated limits on liability or acceptable use if a dispute arises over your site or online services.",
-      "remediation": "Publish terms of use (or terms of service if you sell online) and link them in the footer.",
+      "severity": "Good",
+      "found": "Terms linked: Terms.",
+      "businessExplanation": "Your site publishes terms that set the rules for using it and limit your liability.",
+      "remediation": "No action needed.",
       "sensitive": false,
       "standards": {
         "cccs": [],
@@ -639,7 +639,7 @@
       "name": "Domain registration (WHOIS / RDAP)",
       "bucket": "Data & Compliance",
       "severity": "Good",
-      "found": "Registrar: Gandi Services Inc., Gandi SAS. Registrant contact details are private or company-only.",
+      "found": "Registrar: Amazon Registrar, Inc. Registrant contact details are private or company-only.",
       "businessExplanation": "Personal contact details are not exposed in the public domain registry.",
       "remediation": "No action needed.",
       "sensitive": false,
@@ -666,10 +666,10 @@
     {
       "name": "Domain renewal date",
       "bucket": "Data & Compliance",
-      "severity": "Good",
-      "found": "Expires 2027-08-06 (250 days). Registrar: Gandi Services Inc., Gandi SAS.",
-      "businessExplanation": "Your domain registration is not close to expiry.",
-      "remediation": "No action needed.",
+      "severity": "Low",
+      "found": "Expires 2027-02-24 (87 days). Registrar: Amazon Registrar, Inc.",
+      "businessExplanation": "Your domain comes up for renewal within three months. Lapsed domains are a common cause of sudden website and email outages, usually because the card on file expired.",
+      "remediation": "Confirm auto-renew is on and the payment card at your registrar is current.",
       "sensitive": false,
       "standards": {
         "cccs": [],
@@ -695,7 +695,7 @@
       "name": "Page title",
       "bucket": "Accessibility",
       "severity": "Good",
-      "found": "Page title: CashRunway — Does the money last?. (WCAG 2.0 Level A: 2.4.2)",
+      "found": "Page title: Goodland Consulting: Canadian IT advisory and product engineering. (WCAG 2.0 Level A: 2.4.2)",
       "businessExplanation": "Your homepage has a title, which is the first thing a screen reader announces.",
       "remediation": "No action needed.",
       "sensitive": false,
@@ -720,10 +720,10 @@
     {
       "name": "Form field labels",
       "bucket": "Accessibility",
-      "severity": "Medium",
-      "found": "No label on 1 of 4 form fields. (WCAG 2.0 Level A: 1.3.1, 3.3.2, 4.1.2)",
-      "businessExplanation": "People who use screen readers can't tell what these fields are asking for, so they may be unable to contact you or buy from you. Placeholder text doesn't count: it isn't reliably read aloud, and it disappears when typing starts.",
-      "remediation": "Ask your web developer to give each form field a label (a <label> element, or aria-label where a visible label won't fit).",
+      "severity": "Good",
+      "found": "0 form fields checked; all have labels. (WCAG 2.0 Level A: 1.3.1, 3.3.2, 4.1.2)",
+      "businessExplanation": "Screen readers can announce what each form field on your homepage is asking for.",
+      "remediation": "No action needed.",
       "sensitive": false,
       "standards": {
         "cccs": [],
@@ -734,7 +734,7 @@
       "name": "Link and button names",
       "bucket": "Accessibility",
       "severity": "Good",
-      "found": "1 link and 19 buttons checked; all have names. (WCAG 2.0 Level A: 2.4.4, 4.1.2)",
+      "found": "18 links and 0 buttons checked; all have names. (WCAG 2.0 Level A: 2.4.4, 4.1.2)",
       "businessExplanation": "Screen readers can announce every link and button on your homepage.",
       "remediation": "No action needed.",
       "sensitive": false,
@@ -747,7 +747,7 @@
       "name": "Headings and page regions",
       "bucket": "Accessibility",
       "severity": "Good",
-      "found": "Found 7 headings, a main region. (WCAG 2.0 Level A: 1.3.1, 2.4.1)",
+      "found": "Found 13 headings, a main region. (WCAG 2.0 Level A: 1.3.1, 2.4.1)",
       "businessExplanation": "Screen reader and keyboard users have a way to jump past the menus to your content.",
       "remediation": "No action needed.",
       "sensitive": false,
@@ -811,22 +811,56 @@
   ],
   "inventory": [
     {
+      "category": "Email",
+      "vendor": "Apple iCloud Mail",
+      "evidence": [
+        "MX: mx01.mail.icloud.com",
+        "MX: mx02.mail.icloud.com",
+        "SPF include: icloud.com"
+      ],
+      "sources": [
+        "MX",
+        "SPF",
+        "DKIM"
+      ]
+    },
+    {
+      "category": "Email sending",
+      "vendor": "Amazon SES",
+      "evidence": [
+        "SPF include: amazonses.com"
+      ],
+      "sources": [
+        "SPF"
+      ]
+    },
+    {
       "category": "Website & hosting",
       "vendor": "GitHub Pages",
       "evidence": [
-        "CNAME: www.cashrunway.ca → christhefarmer.github.io"
+        "CNAME: www.goodland.consulting → christhefarmer.github.io"
       ],
       "sources": [
         "CNAME"
       ]
     },
     {
+      "category": "Website & hosting",
+      "vendor": "Next.js",
+      "evidence": [
+        "Homepage code"
+      ],
+      "sources": [
+        "Website"
+      ]
+    },
+    {
       "category": "DNS & domain",
       "vendor": "Amazon Route 53",
       "evidence": [
-        "NS: ns-1453.awsdns-53.org",
-        "NS: ns-1983.awsdns-55.co.uk",
-        "NS: ns-94.awsdns-11.com"
+        "NS: ns-1015.awsdns-62.net",
+        "NS: ns-448.awsdns-56.com",
+        "NS: ns-1570.awsdns-04.co.uk"
       ],
       "sources": [
         "NS"
@@ -844,7 +878,7 @@
     }
   ],
   "sovereignty": {
-    "headline": "No core service could be located (CDNs and anycast networks have no single location). 0 of 3 services are run by Canadian companies; 3 by US companies subject to the US CLOUD Act.",
+    "headline": "0 of 3 core services are hosted in Canada (2 could not be located). 0 of 5 services are run by Canadian companies; 5 by US companies subject to the US CLOUD Act.",
     "attribution": "IP geolocation by DB-IP (db-ip.com), CC BY 4.0",
     "items": [
       {
@@ -852,9 +886,23 @@
         "service": "Website",
         "provider": "Fastly",
         "evidence": [
-          "cashrunway.ca → 185.199.111.153 (AS54113 Fastly, Inc.), US"
+          "goodland.consulting → 185.199.111.153 (AS54113 Fastly, Inc.), US"
         ],
         "hosted": "Hidden behind a CDN",
+        "controlled": "United States (CLOUD Act)",
+        "inCanada": false,
+        "canadian": false,
+        "us": true
+      },
+      {
+        "role": "Email",
+        "service": "Email (Apple iCloud Mail)",
+        "provider": "Apple",
+        "evidence": [
+          "mx01.mail.icloud.com → 17.57.155.25 (AS714 Apple Inc.), US",
+          "mx02.mail.icloud.com → 17.42.251.62 (AS714 Apple Inc.), US"
+        ],
+        "hosted": "United States",
         "controlled": "United States (CLOUD Act)",
         "inCanada": false,
         "canadian": false,
@@ -865,12 +913,25 @@
         "service": "DNS",
         "provider": "Amazon",
         "evidence": [
-          "ns-1453.awsdns-53.org → 205.251.197.173 (AS16509 Amazon.com, Inc.), US",
-          "ns-1983.awsdns-55.co.uk → 205.251.199.191 (AS16509 Amazon.com, Inc.), US",
-          "ns-94.awsdns-11.com → 205.251.192.94 (AS16509 Amazon.com, Inc.), US",
-          "ns-989.awsdns-59.net → 205.251.195.221 (AS16509 Amazon.com, Inc.), US"
+          "ns-1015.awsdns-62.net → 205.251.195.247 (AS16509 Amazon.com, Inc.), US",
+          "ns-1170.awsdns-18.org → 205.251.196.146 (AS16509 Amazon.com, Inc.), US",
+          "ns-1570.awsdns-04.co.uk → 205.251.198.34 (AS16509 Amazon.com, Inc.), US",
+          "ns-448.awsdns-56.com → 205.251.193.192 (AS16509 Amazon.com, Inc.), US"
         ],
         "hosted": "Global network (anycast)",
+        "controlled": "United States (CLOUD Act)",
+        "inCanada": false,
+        "canadian": false,
+        "us": true
+      },
+      {
+        "role": "Service",
+        "service": "Amazon SES",
+        "provider": "Amazon SES",
+        "evidence": [
+          "SPF include: amazonses.com"
+        ],
+        "hosted": "Not visible",
         "controlled": "United States (CLOUD Act)",
         "inCanada": false,
         "canadian": false,
@@ -881,7 +942,7 @@
         "service": "GitHub Pages",
         "provider": "GitHub Pages",
         "evidence": [
-          "CNAME: www.cashrunway.ca → christhefarmer.github.io"
+          "CNAME: www.goodland.consulting → christhefarmer.github.io"
         ],
         "hosted": "Not visible",
         "controlled": "United States (CLOUD Act)",
@@ -897,9 +958,7 @@
       "why": "Email impersonation is behind most business email compromise claims.",
       "status": "Gap",
       "gaps": [
-        "SPF record (High)",
-        "DMARC record (High)",
-        "DKIM signing (Medium)"
+        "DMARC record (High)"
       ]
     },
     {
@@ -916,6 +975,7 @@
       "why": "Unencrypted data in transit is an easy breach to prove and a hard one to defend.",
       "status": "Gap",
       "gaps": [
+        "Email encryption in transit (MTA-STS) (Low)",
         "HSTS (HTTPS enforcement) (Medium)"
       ]
     },
@@ -936,13 +996,14 @@
       "why": "Losing the domain takes the website and every company email address with it.",
       "status": "Partly",
       "gaps": [
-        "DNSSEC (signed DNS) (Low)"
+        "DNSSEC (signed DNS) (Low)",
+        "Domain renewal date (Low)"
       ]
     },
     {
       "question": "Do you have a privacy policy and meet Canadian privacy law?",
       "why": "Privacy liability coverage assumes you meet PIPEDA and, in Quebec, Law 25.",
-      "status": "Partly",
+      "status": "Ready",
       "gaps": []
     },
     {
@@ -1039,9 +1100,7 @@
       "title": "Establish basic perimeter defences",
       "status": "Gap",
       "gaps": [
-        "SPF record (High)",
-        "DMARC record (High)",
-        "DKIM signing (Medium)"
+        "DMARC record (High)"
       ],
       "checks": [
         "SPF record",
@@ -1124,13 +1183,11 @@
       "wcag": "2.0",
       "appliesTo": "Businesses and non-profits with 50 or more employees in Ontario, and designated public sector organizations, for content published after January 1, 2012.",
       "timing": "In force since January 1, 2021. Businesses and non-profits with 20 or more employees must file a compliance report by December 31, 2026. Fines under the Act run up to $100,000 a day for a corporation.",
-      "status": "Issues found",
-      "issues": [
-        "Form field labels (Medium)"
-      ],
+      "status": "None found",
+      "issues": [],
       "tested": 8,
       "untested": 0,
-      "summary": "To fix: Form field labels (Medium). 7 of 8 automated checks passed."
+      "summary": "8 of 8 automated checks passed."
     },
     {
       "id": "MB",
@@ -1140,13 +1197,11 @@
       "wcag": "2.1",
       "appliesTo": "Any business or non-profit with one or more employees in Manitoba, for content published since the rule began and content needed to access its goods and services.",
       "timing": "In force for businesses and non-profits since May 1, 2025.",
-      "status": "Issues found",
-      "issues": [
-        "Form field labels (Medium)"
-      ],
+      "status": "None found",
+      "issues": [],
       "tested": 9,
       "untested": 0,
-      "summary": "To fix: Form field labels (Medium). 8 of 9 automated checks passed."
+      "summary": "9 of 9 automated checks passed."
     },
     {
       "id": "CA",
@@ -1156,13 +1211,11 @@
       "wcag": "2.1",
       "appliesTo": "Federally regulated businesses, such as banks, telecoms and interprovincial transport, with 100 or more employees, for new and updated web pages. Those with 99 or fewer are exempt from these digital rules.",
       "timing": "Starts December 5, 2028 (December 5, 2027 for the federal public sector). Staff training is due December 5, 2027. Accessibility plans are already required from federally regulated businesses with 10 or more employees; the next are due June 1, 2027 for those with 10 to 99.",
-      "status": "Issues found",
-      "issues": [
-        "Form field labels (Medium)"
-      ],
+      "status": "None found",
+      "issues": [],
       "tested": 9,
       "untested": 0,
-      "summary": "To fix: Form field labels (Medium). 8 of 9 automated checks passed."
+      "summary": "9 of 9 automated checks passed."
     }
   ],
   "withheld": 3,
